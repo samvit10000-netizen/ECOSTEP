@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard – EcoStep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <h1>⚡ EcoStep</h1>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </div>
+  </nav>
+
+  <section>
+    <h2>🏆 Leaderboard (in Joules)</h2>
+    <table id="leaderboardTable" border="1" style="margin:auto;width:70%;">
+      <thead>
+        <tr><th>Rank</th><th>Name</th><th>Joules</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script>
+    const tbody = document.querySelector("tbody");
+    const leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
+    leaderboard.sort((a,b)=>b.joules-a.joules);
+    tbody.innerHTML = leaderboard
+      .map((p,i)=>`<tr><td>${i+1}</td><td>${p.name}</td><td>${p.joules.toFixed(1)}</td></tr>`)
+      .join("");
+  </script>
+</body>
+</html>

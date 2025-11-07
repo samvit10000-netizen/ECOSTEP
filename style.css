@@ -1,0 +1,53 @@
+/* style.css - dark neon + rotating globe background */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root{
+  --bg1:#050813; --card:#071226; --accent:#00ffcc; --muted:#9fd8cf;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Poppins',sans-serif;background:radial-gradient(circle at 10% 10%, rgba(0,255,204,0.02), transparent 20%), var(--bg1); color:#e8fbf6}
+
+.globe-wrap{
+  position:fixed; inset:0; z-index:0; display:flex; align-items:center; justify-content:center; pointer-events:none;
+}
+.globe{
+  width:420px; height:420px; border-radius:50%;
+  background:conic-gradient(from 180deg, rgba(0,255,204,0.03), rgba(0,160,255,0.02));
+  box-shadow: 0 0 80px rgba(0,200,150,0.04), inset 0 -20px 60px rgba(0,0,0,0.35);
+  animation: spin 60s linear infinite;
+  transform-origin:center;
+  opacity:0.18;
+}
+@keyframes spin{from{transform:rotate(0deg)} to{transform:rotate(360deg)}}
+
+.topnav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 36px;background:transparent}
+.brand{font-weight:700;color:var(--accent);font-size:20px;text-shadow:0 0 12px rgba(0,255,204,0.12)}
+.links a{color:#dff7f0;text-decoration:none;margin-left:14px;font-weight:600}
+.links a:hover{color:var(--accent);text-shadow:0 0 8px rgba(0,255,204,0.1)}
+
+.container{position:relative; z-index:2; max-width:1100px; margin:24px auto; padding:18px; display:grid; grid-template-columns:1fr 420px; gap:22px}
+@media (max-width:980px){ .container{grid-template-columns:1fr; padding:12px} .globe{width:260px;height:260px} }
+
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:20px; border-radius:14px; box-shadow:0 10px 30px rgba(1,6,12,0.6)}
+
+.step-area{border:2px dashed rgba(0,255,204,0.12); padding:28px; border-radius:12px; font-size:18px; cursor:pointer; width:260px; margin:8px auto 14px; background:linear-gradient(180deg, rgba(0,255,204,0.02), transparent)}
+.step-area .small{font-size:12px;color:#bfeee0}
+
+.counters{display:flex;gap:12px;justify-content:space-between;margin-top:8px}
+@media (max-width:980px){ .counters{flex-direction:column} }
+
+.card{flex:1;background:rgba(255,255,255,0.02);padding:12px;border-radius:10px}
+.label{font-size:13px;color:var(--muted)}
+.big{font-size:22px;color:var(--accent);font-weight:700;margin-top:6px}
+.muted{font-size:12px;color:#9fd8cf;margin-top:6px}
+.actions{margin-top:14px;display:flex;gap:10px;justify-content:center}
+
+button{background:linear-gradient(90deg,var(--accent),#6effc8);border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700;color:#001818}
+button:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,255,204,0.06)}
+
+.stats .live-row{display:flex;gap:12px;justify-content:space-between;margin-top:12px}
+.live-card{flex:1;background:rgba(0,0,0,0.2);padding:14px;border-radius:10px}
+.small{font-size:12px;color:#bfeee0}
+.footer{margin-top:20px;text-align:center;color:#9fd8cf;padding:12px}
+code{background:rgba(255,255,255,0.02);padding:4px 6px;border-radius:4px}

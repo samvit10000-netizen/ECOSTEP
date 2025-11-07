@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoStep ⚡ — Power Beneath Our Steps</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="globe-wrap">
+    <div class="globe"></div>
+  </div>
+
+  <nav class="topnav">
+    <div class="brand">⚡ EcoStep</div>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="panel">
+      <h2>👣 Step Simulator & Counter</h2>
+      <div class="step-area" id="stepArea" tabindex="0">Take a Step<br><span class="small">(click / spacebar)</span></div>
+
+      <div class="counters">
+        <div class="card">
+          <div class="label">Your Steps</div>
+          <div id="stepCount" class="big">0</div>
+          <div class="muted">Total clicks this session</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Your Energy</div>
+          <div id="joules" class="big">0 J</div>
+          <div class="muted">Each step = 0.8 J</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Trees You Saved</div>
+          <div id="treesSaved" class="big">0.00000</div>
+          <div class="muted">Each step ≈ 0.00005 tree</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnStep">+1 Step</button>
+        <button id="btn10">+10 Steps</button>
+        <button id="btnReset">Reset (demo)</button>
+      </div>
+    </section>
+
+    <section class="panel stats">
+      <h2>🌍 Live Global Counters</h2>
+
+      <div class="live-row">
+        <div class="live-card">
+          <div class="label">Global CO₂ Emitted Today</div>
+          <div id="globalCO2" class="big">-- tons</div>
+          <div class="muted">Source: Carbon Monitor (preferred) or simulation</div>
+        </div>
+
+        <div class="live-card">
+          <div class="label">Global Trees Cut Today</div>
+          <div id="globalTrees" class="big">-- trees</div>
+          <div class="muted">Source: GFW (preferred) or simulation</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

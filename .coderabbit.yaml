@@ -1,0 +1,8 @@
+reviews:
+  enable_auto_review: true          # ✅ Automatically review every new PR
+  summarize_findings: true          # Give a summary comment
+  inline_comments: true             # Add comments on specific lines
+  require_approval: false           # (true = blocks merge until AI approves)
+  review_scope: full                # full = review all changes, fast = quick review
+  language: auto                    # Detects language automatically
+  reviewer_persona: balanced        # "strict" | "friendly" | "balanced"

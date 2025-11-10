@@ -1,92 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+/* Enhanced Navbar Styles */
 
-body {
-  font-family: 'Poppins', sans-serif;
-  background: radial-gradient(circle at top, #0b0f2b, #000);
-  color: #fff;
-  margin: 0;
-  padding: 0;
-}
-
-nav {
-  background: #0f172a;
-  color: #00eaff;
-  padding: 1rem 2rem;
+.topnav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3);
+  background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+  height: 64px;
+  padding: 0 32px;
+  box-shadow: 0 2px 8px rgba(34, 50, 84, 0.08);
+  font-family: 'Segoe UI', 'Arial', sans-serif;
 }
 
-nav a {
-  color: #00ffaa;
-  text-decoration: none;
-  font-weight: 600;
-  transition: 0.3s;
-}
-
-nav a:hover {
+.topnav .brand {
+  font-size: 2rem;
+  font-weight: bold;
   color: #fff;
-  text-shadow: 0 0 10px #00ffaa;
+  letter-spacing: 2px;
 }
 
-main {
+.topnav .links {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 80vh;
+  gap: 24px;
 }
 
-.leaderboard-container {
-  text-align: center;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 2rem 3rem;
-  border-radius: 20px;
-  box-shadow: 0 0 30px rgba(0, 255, 170, 0.3);
-}
-
-h2 {
-  color: #00ffaa;
-  margin-bottom: 1rem;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1rem 0;
-}
-
-th, td {
-  padding: 12px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-tr:hover {
-  background: rgba(0, 255, 170, 0.1);
-}
-
-#resetBtn {
-  margin-top: 1rem;
-  background: #00ffaa;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-  color: #000;
-  transition: 0.3s;
-}
-
-#resetBtn:hover {
-  background: #00eaff;
+.topnav .links a {
   color: #fff;
-  box-shadow: 0 0 15px #00ffaa;
+  text-decoration: none;
+  padding: 8px 16px;
+  font-size: 1.05rem;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
 }
 
-footer {
-  text-align: center;
-  padding: 1rem;
-  background: #0f172a;
-  color: #00eaff;
-  font-size: 14px;
+.topnav .links a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffd700;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .topnav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 8px;
+    height: auto;
+  }
+  .topnav .brand {
+    margin-bottom: 8px;
+    font-size: 1.5rem;
+  }
+  .topnav .links {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+  .topnav .links a {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+  }
 }
